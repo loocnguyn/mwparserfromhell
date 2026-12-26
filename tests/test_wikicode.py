@@ -342,6 +342,30 @@ def test_replace():
     _test_search(meth, expected)
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (None, ""),
+        (b"x", "x"),
+        (5, "5"),
+        (["{{a}}", None, Text("b")], "{{a}}b"),
+    ],
+)
+def test_partial_match_value_types(value, expected):
+    """a value of any supported type works if only part of a node is matched"""
+    code = parse("foobar")
+    code.insert_before("bar", value)
+    assert "foo" + expected + "bar" == code
+
+    code = parse("foobar")
+    code.insert_after("foo", value)
+    assert "foo" + expected + "bar" == code
+
+    code = parse("foobar")
+    code.replace("foo", value)
+    assert expected + "bar" == code
+
+
 def test_append():
     """test Wikicode.append()"""
     code = parse("Have a {{template}}")

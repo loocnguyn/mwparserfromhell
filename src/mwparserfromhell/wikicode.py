@@ -462,7 +462,8 @@ class Wikicode(StringMixIn):
                     context.insert(index.start, value)
                 else:
                     obj = str(obj)
-                    self._slice_replace(context, index, obj, str(value) + obj)
+                    value = str(parse_anything(value))
+                    self._slice_replace(context, index, obj, value + obj)
 
     def insert_after(
         self, obj: Node | Wikicode | str, value: Any, recursive: bool = True
@@ -487,7 +488,8 @@ class Wikicode(StringMixIn):
                     context.insert(index.stop, value)
                 else:
                     obj = str(obj)
-                    self._slice_replace(context, index, obj, obj + str(value))
+                    value = str(parse_anything(value))
+                    self._slice_replace(context, index, obj, obj + value)
 
     def replace(  # pyright: ignore[reportIncompatibleMethodOverride]
         self, obj: Node | Wikicode | str, value: Any, recursive: bool = True
@@ -515,7 +517,8 @@ class Wikicode(StringMixIn):
                         context.nodes.pop(index.start)
                     context.insert(index.start, value)
                 else:
-                    self._slice_replace(context, index, str(obj), str(value))
+                    value = str(parse_anything(value))
+                    self._slice_replace(context, index, str(obj), value)
 
     def append(self, value: Any) -> None:
         """Insert *value* at the end of the list of nodes.

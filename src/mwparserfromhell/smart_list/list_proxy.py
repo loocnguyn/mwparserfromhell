@@ -189,6 +189,14 @@ class ListProxy(_SliceNormalizerMixIn, list):
         self._parent.insert(self._stop, item)
 
     @inheritdoc
+    def clear(self):
+        del self[:]
+
+    @inheritdoc
+    def copy(self):
+        return self._render()
+
+    @inheritdoc
     def count(self, item):
         return self._render().count(item)
 

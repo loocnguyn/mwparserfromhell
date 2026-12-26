@@ -271,6 +271,13 @@ def _test_list_methods(builder):
     list3.sort(key=lambda i: i[1], reverse=True)
     assert [("b", 8), ("a", 5), ("c", 3), ("d", 2)] == list3
 
+    list4 = builder([0, 1, 2])
+    copied = list4.copy()
+    assert [0, 1, 2] == copied
+    list4.clear()
+    assert [] == list4
+    assert [0, 1, 2] == copied
+
 
 def _dispatch_test_for_children(meth):
     """Run a test method on various different types of children."""
@@ -436,6 +443,15 @@ def test_influence():
     assert [6, 5, 2, 3, 4, 1] == parent
     assert [4, 3, 2] == child2
     assert 0 == len(parent._children)
+
+
+def test_child_clear():
+    """make sure clearing a child removes only its own items from the parent"""
+    parent = SmartList([0, 1, 2, 3])
+    child = parent[1:3]
+    child.clear()
+    assert [] == child
+    assert [0, 3] == parent
 
 
 @pytest.mark.parametrize("protocol", list(range(pickle.HIGHEST_PROTOCOL + 1)))

@@ -342,6 +342,25 @@ def test_replace():
     _test_search(meth, expected)
 
 
+@pytest.mark.parametrize(
+    ("wikitext", "expected"),
+    [
+        ("{{b}}x{{a}}{{b}}{{a}}", "{{b}}xZ{{a}}"),
+        ("{{b}}{{a}}{{b}}", "{{b}}Z"),
+        ("{{c|{{b}}|{{a}}{{b}}}}", "{{c|{{b}}|Z}}"),
+    ],
+)
+def test_replace_adjacent_nodes(wikitext, expected):
+    """a match for several nodes can't begin before the start of the node list"""
+    code = parse(wikitext)
+    code.replace("{{a}}{{b}}", "Z")
+    assert expected == code
+
+    code = parse("{{c|{{b}}|{{a}}x{{b}}}}")
+    code.replace("{{a}}x{{b}}", "Z")
+    assert "{{c|{{b}}|Z}}" == code
+
+
 def test_append():
     """test Wikicode.append()"""
     code = parse("Have a {{template}}")

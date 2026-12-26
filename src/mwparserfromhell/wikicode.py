@@ -254,7 +254,8 @@ class Wikicode(StringMixIn):
                 node = context.get(i)
                 if obj.get(-1) == node:
                     for j in range(-len(obj.nodes), -1):
-                        if obj.get(j) != context.get(i + j + 1):
+                        # A negative index would wrap around to the end
+                        if i + j + 1 < 0 or obj.get(j) != context.get(i + j + 1):
                             break
                     else:
                         i -= len(obj.nodes) - 1

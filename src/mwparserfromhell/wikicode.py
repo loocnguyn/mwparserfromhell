@@ -435,9 +435,7 @@ class Wikicode(StringMixIn):
         *value* can be anything parsable by :func:`.parse_anything`, which
         includes strings or other :class:`.Wikicode` or :class:`.Node` objects.
         """
-        nodes = parse_anything(value).nodes
-        for node in reversed(nodes):
-            self.nodes.insert(index, node)
+        self.nodes[index:index] = parse_anything(value).nodes
 
     def insert_before(
         self, obj: Node | Wikicode | str, value: Any, recursive: bool = True

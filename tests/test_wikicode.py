@@ -179,6 +179,12 @@ def test_insert():
     code3.insert(-1000, "derp")
     assert "derp{{foo}}bar[[baz]]" == code3
 
+    code4 = parse("{{foo}}{{bar}}")
+    code4.insert(-1, "abc{{def}}ghi")
+    assert "{{foo}}abc{{def}}ghi{{bar}}" == code4
+    code4.insert(-1000, "{{jk}}lm")
+    assert "{{jk}}lm{{foo}}abc{{def}}ghi{{bar}}" == code4
+
 
 def _test_search(meth, expected):
     """Base test for insert_before(), insert_after(), and replace()."""
